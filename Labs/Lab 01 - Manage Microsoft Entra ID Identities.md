@@ -65,3 +65,12 @@ In this task, you create a group account. Group accounts can include user accoun
 ![](attachments/Pasted%20image%2020250116124501.png)
 ![](attachments/Pasted%20image%2020250116124534.png)
 ![](attachments/Pasted%20image%2020250116124542.png)
+
+## Key takeaways
+
+Here are some main takeways for this lab:
+
+- A tenant represents your organization and helps you to manage a specific instance of Microsoft cloud services for your internal and external users.
+- Microsoft Entra ID has user and guest accounts. Each account has a level of access specific to the scope of work expected to be done.
+- Groups combine together related users or devices. There are two types of groups including Security and Microsoft 365.
+- Group membership can be statically or dynamically assigned.
