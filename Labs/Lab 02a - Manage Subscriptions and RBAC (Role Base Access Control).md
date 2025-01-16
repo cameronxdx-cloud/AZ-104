@@ -62,4 +62,6 @@ In this task, you will review the built-in roles and assign the VM Contributor r
 8. Click **Review + assign** twice to create the role assignment.
 9. Continue on the **Access control (IAM)** blade. On the **Role assignments** tab, confirm the **helpdesk** group has the **Virtual Machine Contributor** role.
 
-> [!NOTE]As a best practice always assign roles to groups not individuals.
+> [!NOTE]
+> 
+**Note:** As a best practice always assign roles to groups not individuals.
