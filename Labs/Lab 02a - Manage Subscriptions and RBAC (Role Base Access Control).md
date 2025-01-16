@@ -86,3 +86,19 @@ In this task, you will create a custom RBAC role. Custom roles are a core part o
 
 > [!NOTE]
 > **Note:** At this point, you have created a custom role and assigned it to the management group.
+
+## Task 4: Monitor role assignments with the Activity Log
+
+In this task, you view the activity log to determine if anyone has created a new role.
+
+1. In the portal locate the **az104-mg1** resource and select **Activity log**. The activity log provides insight into subscription-level events.
+    
+2. Review the activites for role assignments. The activity log can be filtered for specific operations.
+![](attachments/Pasted%20image%2020250116165958.png)
+## Cleanup your resources
+
+If you are working with **your own subscription** take a minute to delete the lab resources. This will ensure resources are freed up and cost is minimized. The easiest way to delete the lab resources is to delete the lab resource group.
+
+- In the Azure portal, select the resource group, select **Delete the resource group**, **Enter resource group name**, and then click **Delete**.
+- Using Azure PowerShell, `Remove-AzResourceGroup -Name resourceGroupName`.
+- Using the CLI, `az group delete --name resourceGroupName`.
