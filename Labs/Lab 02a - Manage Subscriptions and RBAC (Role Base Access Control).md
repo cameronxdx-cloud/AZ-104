@@ -126,3 +126,4 @@ Congratulations on completing the lab. Here are the main takeaways for this lab.
 - You can create new roles or customize existing roles.
 - Roles are defined in a JSON formatted file and include _Actions_, _NotActions_, and _AssignableScopes_.
 - You can use the Activity Log to monitor role assignments.
+- t
