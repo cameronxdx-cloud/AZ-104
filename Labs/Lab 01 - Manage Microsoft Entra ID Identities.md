@@ -74,3 +74,5 @@ Here are some main takeways for this lab:
 - Microsoft Entra ID has user and guest accounts. Each account has a level of access specific to the scope of work expected to be done.
 - Groups combine together related users or devices. There are two types of groups including Security and Microsoft 365.
 - Group membership can be statically or dynamically assigned.
+
+[AZ-104-MicrosoftAzureAdministrator](https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_01-Manage_Entra_ID_Identities.html)
