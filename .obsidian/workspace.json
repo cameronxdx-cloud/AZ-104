@@ -41,12 +41,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Readme.md.md",
+                "file": "Readme.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Readme.md"
+              "title": "Readme"
             }
           }
         ],
@@ -200,7 +200,7 @@
   "active": "3e176fc497d0f723",
   "lastOpenFiles": [
     "Labs/Lab 02a - Manage Subscriptions and RBAC.md",
-    "Readme.md.md",
+    "Readme.md",
     "Labs/Lab 01 - Manage Microsoft Entra ID Identities.md",
     "Labs/attachments/Pasted image 20250116124542.png",
     "Labs/attachments/Pasted image 20250116124534.png",
