@@ -20,8 +20,23 @@
               "icon": "lucide-file",
               "title": "Lab 01 - Manage Microsoft Entra ID Identities"
             }
+          },
+          {
+            "id": "23cd3234d5bbcea2",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Labs/Lab 02a - Manage Subscriptions and RBAC.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Lab 02a - Manage Subscriptions and RBAC"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -168,8 +183,10 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "d258e8a016d62702",
+  "active": "23cd3234d5bbcea2",
   "lastOpenFiles": [
+    "Labs/Lab 01 - Manage Microsoft Entra ID Identities.md",
+    "Labs/Lab 02a - Manage Subscriptions and RBAC.md",
     "Labs/attachments/Pasted image 20250116124542.png",
     "Labs/attachments/Pasted image 20250116124534.png",
     "Labs/attachments/Pasted image 20250116124501.png",
@@ -180,9 +197,7 @@
     "Labs/attachments/Pasted image 20250116123046.png",
     "Labs/attachments/Pasted image 20250116122948.png",
     "Labs/attachments/Pasted image 20250116122819.png",
-    "Labs/attachments/Pasted image 20250116122634.png",
     "Labs/attachments",
-    "Labs/Lab 01 - Manage Microsoft Entra ID Identities.md",
     "Labs"
   ]
 }
