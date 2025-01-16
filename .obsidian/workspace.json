@@ -41,7 +41,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Labs/Readme.md.md",
+                "file": "Readme.md.md",
                 "mode": "source",
                 "source": false
               },
@@ -197,10 +197,10 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "d5e0e676a03f4be4",
+  "active": "3e176fc497d0f723",
   "lastOpenFiles": [
     "Labs/Lab 02a - Manage Subscriptions and RBAC.md",
-    "Labs/Readme.md.md",
+    "Readme.md.md",
     "Labs/Lab 01 - Manage Microsoft Entra ID Identities.md",
     "Labs/attachments/Pasted image 20250116124542.png",
     "Labs/attachments/Pasted image 20250116124534.png",
