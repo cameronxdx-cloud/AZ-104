@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Labs/Lab 02a - Manage Subscriptions and RBAC.md",
+                "file": "Labs/Lab 02a - Manage Subscriptions and RBAC (Role Base Access Control).md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Lab 02a - Manage Subscriptions and RBAC"
+              "title": "Lab 02a - Manage Subscriptions and RBAC (Role Base Access Control)"
             }
           },
           {
@@ -41,12 +41,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Readme.md",
+                "file": "Labs/Lab 02a - Manage Subscriptions and RBAC (Role Base Access Control).md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Readme"
+              "title": "Lab 02a - Manage Subscriptions and RBAC (Role Base Access Control)"
             }
           }
         ],
@@ -197,10 +197,12 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "3e176fc497d0f723",
+  "active": "d5e0e676a03f4be4",
   "lastOpenFiles": [
-    "Labs/Lab 02a - Manage Subscriptions and RBAC.md",
+    "Labs/attachments/Pasted image 20250116163830.png",
+    "Labs/attachments/Pasted image 20250116140601.png",
     "Readme.md",
+    "Labs/Lab 02a - Manage Subscriptions and RBAC (Role Base Access Control).md",
     "Labs/Lab 01 - Manage Microsoft Entra ID Identities.md",
     "Labs/attachments/Pasted image 20250116124542.png",
     "Labs/attachments/Pasted image 20250116124534.png",
@@ -211,7 +213,6 @@
     "Labs/attachments/Pasted image 20250116123152.png",
     "Labs/attachments/Pasted image 20250116123046.png",
     "Labs/attachments/Pasted image 20250116122948.png",
-    "Labs/attachments/Pasted image 20250116122819.png",
     "Labs/attachments",
     "Labs"
   ]

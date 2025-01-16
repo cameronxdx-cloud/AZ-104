@@ -1,0 +1,65 @@
+## Lab introduction
+
+In this lab, you learn about role-based access control. You learn how to use permissions and scopes to control what actions identities can and cannot perform. You also learn how to make subscription management easier using management groups.
+
+This lab requires an Azure subscription. Your subscription type may affect the availability of features in this lab. You may change the region, but the steps are written using **East US**.
+
+## Lab scenario
+
+To simplify management of Azure resources in your organization, you have been tasked with implementing the following functionality:
+
+- Creating a management group that includes all your Azure subscriptions.
+    
+- Granting permissions to submit support requests for all subscriptions in the management group. The permissions should be limited only to:
+    
+    - Create and manage virtual machines
+    - Create support request tickets (do not include adding Azure providers)
+## Job skills
+
+- Task 1: Implement management groups.
+- Task 2: Review and assign a built-in Azure role.
+- Task 3: Create a custom RBAC role.
+- Task 4: Monitor role assignments with the Activity Log.
+
+## Task 1: Implement Management Groups
+
+In this task, you will create and configure management groups. Management groups are used to logically organize and segment subscriptions. They allow for RBAC and Azure Policy to be assigned and inherited to other management groups and subscriptions. For example, if your organization has a dedicated support team for Europe, you can organize European subscriptions into a management group to provide the support staff access to those subscriptions (without providing individual access to all subscriptions). In our scenario everyone at the Help Desk will need to create a support request across all subscriptions.
+
+1. Sign in to the **Azure portal** - `https://portal.azure.com`.
+    
+2. Search for and select `Microsoft Entra ID`.
+    
+3. In the **Manage** blade, select **Properties**.
+    
+4. Review the **Access management for Azure resources** area. Ensure you can manage access to all Azure subscriptions and management groups in the tenant.
+    
+5. Search for and select `Management groups`.
+    
+6. On the **Management groups** blade, click **+ Create**.
+    
+7. Create a management group with the following settings. Select **Submit** when you are done.
+![](attachments/Pasted%20image%2020250116140601.png)
+8. **Refresh** the management group page to ensure your new management group displays. This may take a minute.
+![](attachments/Pasted%20image%2020250116163830.png)
+
+>**Note:** Did you notice the root management group? The root management group is built into the hierarchy to have all management groups and subscriptions fold up to it. This root management group allows for global policies and Azure role assignments to be applied at the directory level. After creating a management group, you would add any subscriptions that should be included in the group.
+
+## Task 2: Review and assign a built-in Azure role
+
+In this task, you will review the built-in roles and assign the VM Contributor role to a member of the Help Desk. Azure provides a large number of [built-in roles](https://learn.microsoft.com/azure/role-based-access-control/built-in-roles).
+
+1. Select the **az104-mg1** management group.
+    
+2. Select the **Access control (IAM)** blade, and then the **Roles** tab.
+    
+3. Scroll through the built-in role definitions that are available. **View** a role to get detailed information about the **Permissions**, **JSON**, and **Assignments**. You will often use _owner_, _contributor_, and _reader_.
+    
+4. Select **+ Add**, from the drop-down menu, select **Add role assignment**.
+    
+5. On the **Add role assignment** blade, search for and select the **Virtual Machine Contributor**. The Virtual machine contributor role lets you manage virtual machines, but not access their operating system or manage the virtual network and storage account they are connected to. This is a good role for the Help Desk. Select **Next**.
+6. On the **Members** tab, **Select Members**.
+7. Search for and select the `helpdesk` group. Click **Select**.
+8. Click **Review + assign** twice to create the role assignment.
+9. Continue on the **Access control (IAM)** blade. On the **Role assignments** tab, confirm the **helpdesk** group has the **Virtual Machine Contributor** role.
+
+> [!NOTE]As a best practice always assign roles to groups not individuals.
