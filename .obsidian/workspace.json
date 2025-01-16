@@ -11,10 +11,14 @@
             "id": "d258e8a016d62702",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Labs/Lab 01 - Manage Microsoft Entra ID Identities.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "Lab 01 - Manage Microsoft Entra ID Identities"
             }
           }
         ]
@@ -164,6 +168,9 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "d258e8a016d62702",
-  "lastOpenFiles": []
+  "active": "3e176fc497d0f723",
+  "lastOpenFiles": [
+    "Labs/Lab 01 - Manage Microsoft Entra ID Identities.md",
+    "Labs"
+  ]
 }
