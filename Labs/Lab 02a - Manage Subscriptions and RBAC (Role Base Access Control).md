@@ -65,3 +65,24 @@ In this task, you will review the built-in roles and assign the VM Contributor r
 > [!NOTE]
 > 
 **Note:** As a best practice always assign roles to groups not individuals.
+## Task 3: Create a custom RBAC role
+
+In this task, you will create a custom RBAC role. Custom roles are a core part of implementing the principle of least privilege for an environment. Built-in roles might have too many permissions for your scenario. We will also create a new role and remove permissions that are not necessary. Do you have a plan for managing overlapping permissions?
+
+1. Continue working on your management group. Navigate to the **Access control (IAM)** blade.
+    
+2. Select **+ Add**, from the drop-down menu, select **Add custom role**.
+    
+3. On the Basics tab complete the configuration.
+![](attachments/Pasted%20image%2020250116165139.png)
+4. For **Baseline permissions**, select **Clone a role**. In the **Role to clone** drop-down menu, select **Support Request Contributor**
+![](attachments/Pasted%20image%2020250116165250.png)
+5. Select **Next** to move to the **Permissions** tab, and then select **+ Exclude permissions**
+6. In the resource provider search field, enter `.Support` and select **Microsoft.Support**.
+7. In the list of permissions, place a checkbox next to **Other: Registers Support Resource Provider** and then select **Add**. The role should be updated to include this permission as a _NotAction_.
+8. On the **Assignable scopes** tab, ensure your management group is listed, then click **Next**.
+9. Review the JSON for the _Actions_, _NotActions_, and _AssignableScopes_ that are customized in the role.
+10. Select **Review + Create**, and then select **Create**.
+
+> [!NOTE]
+> **Note:** At this point, you have created a custom role and assigned it to the management group.
