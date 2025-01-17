@@ -107,9 +107,179 @@ If you are working with **your own subscription** take a minute to delete the 
 Copilot can assist you in learning how to use the Azure scripting tools. Copilot can also assist in areas not covered in the lab or where you need more information. Open an Edge browser and choose Copilot (top right) or navigate to _copilot.microsoft.com_. Take a few minutes to try these prompts.
 
 - Create two tables highlighting important PowerShell and CLI commands to get information about organization subscriptions on Azure and explain each command in the column “Explanation”.
+### PowerShell Commands for Azure Subscription Information
+
+| Command                                | Explanation                                                                                         |
+|----------------------------------------|-----------------------------------------------------------------------------------------------------|
+| `Get-AzureRMSubscription`              | Retrieves all the Azure subscriptions that the current account has access to.                       |
+| `Get-AzSubscription`                   | Gets the subscription details including the subscription name, ID, and state.                       |
+| `Select-AzureRMSubscription -SubscriptionId <SubscriptionId>` | Sets the specified Azure subscription as the current context for subsequent operations.            |
+| `Get-AzureRMContext`                   | Displays the subscription and account details currently in use.                                     |
+| `Get-AzContext`                        | Retrieves the current context information including the subscription and tenant ID.                 |
+| `Get-AzureRmTenant`                    | Lists the Azure Active Directory tenants that are associated with the current account.              |
+| `Get-AzRoleAssignment`                 | Fetches role assignments for a specified subscription or resource group.                            |
+| `Get-AzResourceGroup`                  | Retrieves all resource groups within the specified subscription.                                    |
+
+### Azure CLI Commands for Subscription Information
+
+| Command                                | Explanation                                                                                         |
+|----------------------------------------|-----------------------------------------------------------------------------------------------------|
+| `az account list`                      | Lists all the subscriptions the authenticated account has access to.                                |
+| `az account show`                      | Displays detailed information about the current subscription in use.                                |
+| `az account set --subscription <SubscriptionNameOrId>` | Sets the specified subscription as the default for subsequent commands.                           |
+| `az account get-access-token`          | Retrieves an OAuth 2.0 access token for the current account.                                        |
+| `az role assignment list --assignee <UserPrincipalNameOrId>` | Lists role assignments for a specified user within the current subscription.                     |
+| `az group list`                        | Fetches all resource groups within the current subscription.                                        |
+| `az ad tenant list`                    | Retrieves a list of the Azure AD tenants associated with the current account.                       |
+| `az role assignment list`              | Lists all role assignments within the subscription, useful for auditing permissions.               |
+
+These commands should help you manage and audit your Azure subscriptions effectively using both PowerShell and Azure CLI.
+
 - What is the format of the Azure RBAC JSON file?
+{
+  "$schema": "https://schema.management.azure.com/schemas/2018-05-01/subscriptionDeploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.25.53.49325",
+      "templateHash": "16704138909949665309"
+    }
+  },
+  "parameters": {
+    "actions": {
+      "type": "array",
+      "defaultValue": ["Microsoft.Resources/subscriptions/resourceGroups/read"],
+      "metadata": {
+        "description": "Array of actions for the roleDefinition"
+      }
+    },
+    "notActions": {
+      "type": "array",
+      "defaultValue": [],
+      "metadata": {
+        "description": "Array of notActions for the roleDefinition"
+      }
+    },
+    "roleName": {
+      "type": "string",
+      "defaultValue": "Custom Role - RG Reader",
+      "metadata": {
+        "description": "Friendly name of the role definition"
+      }
+    },
+    "roleDescription": {
+      "type": "string",
+      "defaultValue": "Subscription Level Deployment of a Role Definition",
+      "metadata": {
+        "description": "Detailed description of the role definition"
+      }
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Authorization/roleDefinitions",
+      "apiVersion": "2018-01-01-preview",
+      "name": "[parameters('roleName')]",
+      "properties": {
+        "roleName": "[parameters('roleName')]",
+        "description": "[parameters('roleDescription')]",
+        "type": "CustomRole",
+        "permissions": [
+          {
+            "actions": "[parameters('actions')]",
+            "notActions": "[parameters('notActions')]"
+          }
+        ],
+        "assignableScopes": [
+          "[subscription().id]"
+        ]
+      }
+    }
+  ]
+}
+
 - What are the basic steps for creating a custom Azure RBAC role?
+- Creating a custom Azure RBAC role involves several key steps. Here's a high-level overview:
+
+1. **Identify Role Requirements**: Determine the specific permissions your custom role needs. This includes actions the role should perform and actions it should be restricted from performing.
+
+2. **Define the Role in JSON**: Create a JSON file that outlines the role's name, description, permissions (actions and notActions), and assignable scopes. The example I provided earlier can serve as a template.
+
+3. **Use Azure PowerShell or Azure CLI**: Utilize Azure PowerShell or Azure CLI to create and assign the custom role. Here’s how you can do it using both methods:
+
+### Using Azure PowerShell
+
+```powershell
+# Connect to your Azure account
+Connect-AzAccount
+
+# Create the custom role
+$roleDefinition = @"
+{
+  "Name": "Custom Role - RG Reader",
+  "Id": "<New GUID>",
+  "IsCustom": true,
+  "Description": "Can read resource groups.",
+  "Actions": [
+    "Microsoft.Resources/subscriptions/resourceGroups/read"
+  ],
+  "NotActions": [],
+  "AssignableScopes": [
+    "/subscriptions/<your-subscription-id>"
+  ]
+}
+"@
+
+New-AzRoleDefinition -InputFile $roleDefinition
+```
+
+### Using Azure CLI
+
+```bash
+# Log in to your Azure account
+az login
+
+# Create the custom role
+az role definition create --role-definition '{
+  "Name": "Custom Role - RG Reader",
+  "Id": "<New GUID>",
+  "IsCustom": true,
+  "Description": "Can read resource groups.",
+  "Actions": [
+    "Microsoft.Resources/subscriptions/resourceGroups/read"
+  ],
+  "NotActions": [],
+  "AssignableScopes": [
+    "/subscriptions/<your-subscription-id>"
+  ]
+}'
+```
+
+4. **Test the Role**: Assign the custom role to a user or service principal and verify that the permissions are correctly applied and functioning as intended.
+
+5. **Monitor and Update**: Regularly monitor the usage of the custom role and update its permissions as necessary to accommodate any changes in your organization's needs.
+
+These steps should guide you through the process of creating and managing a custom Azure RBAC role. Let me know if you need more details or assistance with any specific step!
 - What is the difference between Azure RBAC roles and Microsoft Entra ID roles?
+Azure RBAC (Role-Based Access Control) roles and Microsoft Entra ID roles serve different purposes and operate within different scopes: Azure roles vs. Microsoft Entra ID roles](https://www.pluralsight.com/resources/blog/cloud/azure-roles-microsoft-entra-id-roles). Here's a breakdown of their differences:
+
+### Azure RBAC Roles
+- **Purpose**: Manage access to Azure resources such as virtual machines, storage accounts, and resource groups: Azure roles vs. Microsoft Entra ID roles](https://www.pluralsight.com/resources/blog/cloud/azure-roles-microsoft-entra-id-roles).
+- **Scope**: Operate within the context of Azure Resource Manager, controlling permissions for resources within Azure subscriptions and resource groups: Azure roles vs. Microsoft Entra ID roles](https://www.pluralsight.com/resources/blog/cloud/azure-roles-microsoft-entra-id-roles).
+- **Examples**: Built-in roles like Owner, Contributor, Reader, and custom roles that you can define for specific needs: Azure roles vs. Microsoft Entra ID roles](https://www.pluralsight.com/resources/blog/cloud/azure-roles-microsoft-entra-id-roles).
+- **Permissions**: Define what actions users can perform on Azure resources: Azure roles vs. Microsoft Entra ID roles](https://www.pluralsight.com/resources/blog/cloud/azure-roles-microsoft-entra-id-roles).
+
+### Microsoft Entra ID Roles
+- **Purpose**: Manage access to Microsoft Entra ID resources such as users, groups, and applications: Azure roles vs. Microsoft Entra ID roles](https://www.pluralsight.com/resources/blog/cloud/azure-roles-microsoft-entra-id-roles).
+- **Scope**: Operate within the context of Microsoft Entra ID (formerly known as Azure Active Directory), controlling permissions for identity and access management: Azure roles vs. Microsoft Entra ID roles](https://www.pluralsight.com/resources/blog/cloud/azure-roles-microsoft-entra-id-roles).
+- **Examples**: Built-in roles like Global Administrator, User Administrator, and custom roles that you can define for specific needs: Azure roles vs. Microsoft Entra ID roles](https://www.pluralsight.com/resources/blog/cloud/azure-roles-microsoft-entra-id-roles).
+- **Permissions**: Define what actions users can perform on identity and access management resources: Azure roles vs. Microsoft Entra ID roles](https://www.pluralsight.com/resources/blog/cloud/azure-roles-microsoft-entra-id-roles).
+
+In summary, **Azure RBAC roles** are focused on managing permissions for Azure resources, while **Microsoft Entra ID roles** are focused on managing permissions for identity and access management within Microsoft Entra ID: Azure roles vs. Microsoft Entra ID roles](https://www.pluralsight.com/resources/blog/cloud/azure-roles-microsoft-entra-id-roles).
+
+Does this help clarify the differences for you?
+
 
 ## Learn more with self-paced training
 
@@ -126,4 +296,3 @@ Congratulations on completing the lab. Here are the main takeaways for this lab.
 - You can create new roles or customize existing roles.
 - Roles are defined in a JSON formatted file and include _Actions_, _NotActions_, and _AssignableScopes_.
 - You can use the Activity Log to monitor role assignments.
-- t
