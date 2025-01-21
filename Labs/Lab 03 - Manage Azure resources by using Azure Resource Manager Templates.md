@@ -82,3 +82,9 @@ In this task, you use the downloaded template to deploy a new managed disk. This
 15. In the **Settings** section, click **Deployments**.
 16. Select a deployment and review the content of the **Input** and **Template** blades.
 ![](attachments/Pasted%20image%2020250121114707.png)![](attachments/Pasted%20image%2020250121114744.png)
+
+## Task 3: Configure the Cloud Shell and deploy a template with PowerShell
+
+In this task, you work with the Azure Cloud Shell and Azure PowerShell. Azure Cloud Shell is an interactive, authenticated, browser-accessible terminal for managing Azure resources. It provides the flexibility of choosing the shell experience that best suits the way you work, either Bash or PowerShell. In this task, you use PowerShell to deploy a template.
+
+1. Select the **Cloud Shell** icon in the top right of the Azure Portal. Alternately, you can navigate directly to `https://shell.azure.com`.
