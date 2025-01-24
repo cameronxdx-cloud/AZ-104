@@ -137,3 +137,98 @@ In this task, you work with the Azure Cloud Shell and Azure PowerShell. Azure Cl
 > az disk list --output table
 
 ![](attachments/Pasted%20image%2020250124134217.png)
+
+## Cleanup your resources
+
+If you are working with **your own subscription** take a minute to delete the lab resources. This will ensure resources are freed up and cost is minimized. The easiest way to delete the lab resources is to delete the lab resource group.
+
+- In the Azure portal, select the resource group, select **Delete the resource group**, **Enter resource group name**, and then click **Delete**.
+- Using Azure PowerShell, `Remove-AzResourceGroup -Name resourceGroupName`.
+- Using the CLI, `az group delete --name resourceGroupName`.
+
+## Extend your learning with Copilot
+
+Copilot can assist you in learning how to use the Azure scripting tools. Copilot can also assist in areas not covered in the lab or where you need more information. Open an Edge browser and choose Copilot (top right) or navigate to _copilot.microsoft.com_. Take a few minutes to try these prompts.
+
+- What is the format of the Azure Resource Manager template file? Explain each component with examples.
+- How do I use an existing Azure Resource Manager template?
+- Compare and contrast Azure Resource Manager templates and Azure Bicep templates.
+
+# Answers:
+### Azure Resource Manager (ARM) Template File Format
+
+An ARM template is a JSON file that defines the infrastructure and configuration for your project. Here's the basic structure of an ARM template:
+
+```json
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    // Parameters go here
+  },
+  "variables": {
+    // Variables go here
+  },
+  "functions": {
+    // Functions go here
+  },
+  "resources": [
+    // Resources go here
+  ],
+  "outputs": {
+    // Outputs go here
+  }
+}
+```
+
+#### Components Explained:
+- **$schema**: Specifies the location of the JSON schema file that describes the version of the template language.
+- **contentVersion**: Indicates the version of the template.
+- **parameters**: Defines input values for the template.
+- **variables**: Stores values that can be reused throughout the template.
+- **functions**: Contains reusable functions that can be used within the template.
+- **resources**: Lists the resources to be deployed.
+- **outputs**: Provides values that can be retrieved after deployment.
+
+### Using an Existing Azure Resource Manager Template
+
+To use an existing ARM template, you can follow these steps:
+
+1. **Export the Template**: If you're starting with existing resources, you can export a template from the Azure portal. This will give you a JSON file that you can modify.
+2. **Modify the Template**: Open the exported template in a JSON editor (like Visual Studio Code with the Azure Resource Manager Tools extension) and make any necessary changes.
+3. **Deploy the Template**: Use Azure CLI, PowerShell, or the Azure portal to deploy the modified template.
+
+### Comparing ARM Templates and Bicep Templates
+
+**ARM Templates**:
+- Written in JSON.
+- Can be verbose and complex.
+- Suitable for users familiar with JSON and infrastructure as code.
+
+**Bicep Templates**:
+- Uses a domain-specific language that is more concise and easier to read.
+- Automatically converted to JSON during deployment.
+- Provides better authoring experience with features like IntelliSense and syntax validation.
+
+In summary, Bicep offers a simpler syntax and better authoring experience compared to ARM templates, but both achieve the same goal of defining and deploying Azure resources.
+
+Would you like more detailed examples or further assistance with any of these topics?
+
+## Learn more with self-paced training
+
+- [Deploy Azure infrastructure by using JSON ARM templates](https://learn.microsoft.com/training/modules/create-azure-resource-manager-template-vs-code/). Write JSON Azure Resource Manager templates (ARM templates) by using Visual Studio Code to deploy your infrastructure to Azure consistently and reliably.
+- [Review the features and tools for Azure Cloud Shell](https://learn.microsoft.com/training/modules/review-features-tools-for-azure-cloud-shell/). Cloud Shell features and tools.
+- [Manage Azure resources with Windows PowerShell](https://learn.microsoft.com/training/modules/manage-azure-resources-windows-powershell/). This module explains how to install the necessary modules for cloud services management and use PowerShell commands to perform simple administrative tasks on cloud resources like Azure virtual machines, Azure subscriptions and Azure storage accounts.
+- [Introduction to Bash](https://learn.microsoft.com/training/modules/bash-introduction/). Use Bash to manage IT infrastructure.
+- [Build your first Bicep template](https://learn.microsoft.com/training/modules/build-first-bicep-template/). Define Azure resources within a Bicep template. Improve the consistency and reliability of your deployments, reduce the manual effort required, and scale your deployments across environments. Your template will be flexible and reusable by using parameters, variables, expressions, and modules.
+
+## Key takeaways
+
+Congratulations on completing the lab. Here are the main takeaways for this lab.
+
+- Azure Resource Manager templates let you deploy, manage, and monitor all the resources for your solution as a group, rather than handling these resources individually.
+- An Azure Resource Manager template is a JavaScript Object Notation (JSON) file that lets you manage your infrastructure declaratively rather than with scripts.
+- Rather than passing parameters as inline values in your template, you can use a separate JSON file that contains the parameter values.
+- Azure Resource Manager templates can be deployed in a variety of ways including the Azure portal, Azure PowerShell, and CLI.
+- Bicep is an alternative to Azure Resource Manager templates. Bicep uses a declarative syntax to deploy Azure resources.
+- Bicep provides concise syntax, reliable type safety, and support for code reuse. Bicep offers a first-class authoring experience for your infrastructure-as-code solutions in Azure.
