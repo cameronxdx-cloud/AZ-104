@@ -88,3 +88,77 @@ In this task, you use the downloaded template to deploy a new managed disk. This
 In this task, you work with the Azure Cloud Shell and Azure PowerShell. Azure Cloud Shell is an interactive, authenticated, browser-accessible terminal for managing Azure resources. It provides the flexibility of choosing the shell experience that best suits the way you work, either Bash or PowerShell. In this task, you use PowerShell to deploy a template.
 
 1. Select the **Cloud Shell** icon in the top right of the Azure Portal. Alternately, you can navigate directly to `https://shell.azure.com`.
+2. ![](attachments/Pasted%20image%2020250124130248.png)
+3. On the **Getting started** screen select **Mount storage account**, select your **Storage account subscription**, and then select **Apply**.
+4. Select **I want to create a storage account** and then **Next**. Complete the **Create storage account** information. 
+
+![](attachments/Pasted%20image%2020250124130335.png)
+5. When completed select **Create**.
+6. ![](attachments/Pasted%20image%2020250124131957.png)
+7. Select **Settings** (top bar) and then **Go to classic version**.
+8. Select the **Upload/Download files** icon (top bar) and then select **Upload**.
+9. Upload both the template and parameters files from the **Downloads** directory.
+10. Select the **Editor (curly brackets)** icon and navigate to the template JSON file on the left in the navigation pane.
+11. Make a change. For example, change the disk name to **az104-disk3**. Use **Ctrl+S** to save your changes.
+12. To deploy to a resource group, use **New-AzResourceGroupDeployment**.
+
+
+> [!NOTE] **New-AzResourceGroupDeployment**
+> New-AzResourceGroupDeployment -ResourceGroupName az104-rg3 -TemplateFile template.json -TemplateParameterFile parameters.json
+
+12. Ensure the command completes and the ProvisioningState is **Succeeded**
+13. Confirm the disk was created.
+
+> [!NOTE] Title
+> Get-AzDisk
+
+## Task 4: Deploy a template with the CLI
+
+1. Continue in the **Cloud Shell** select **Bash**. **Confirm** your choice.
+    
+2. Verify your files are available in the Cloud Shell storage. If you completed the previous task your template files should be available.
+
+> [!NOTE] Shell
+>ls
+3. Select the **Editor** (curly brackets) icon and navigate to the template JSON file.
+    
+4. Make a change. For example, change the disk name to **az104-disk4**. Use **Ctrl+S** to save your changes.
+5. To deploy to a resource group, use **az deployment group create**.
+
+
+> [!NOTE] Shell
+> az deployment group create --resource-group az104-rg3 --template-file template.json --parameters parameters.json
+
+ 6. Ensure the command completes and the ProvisioningState is **Succeeded**.
+    
+7. Confirm the disk was created.
+
+
+> [!NOTE] Shell
+> az disk list --output table
+
+![](attachments/Pasted%20image%2020250124134217.png)
+## Task 5: Deploy a resource by using Azure Bicep
+
+In this task, you will use a Bicep file to deploy a managed disk. Bicep is a declarative automation tool that is built on ARM templates.
+
+1. Continue working in the **Cloud Shell** in a **Bash** session.
+    
+2. Locate and download the **\Allfiles\Lab03\azuredeploydisk.bicep** file.
+    
+3. **Upload** the bicep file to the Cloud Shell.
+    
+4. Select the **Editor** (curly brackets) icon and navigate to the file.
+    
+5. Take a minute to read through the bicep template file. Notice how the disk resource is defined.
+    
+6. Make the following changes:
+    
+    - Change the **managedDiskName** value to `Disk4`.
+    - Change the **sku name** value to `StandardSSD_LRS`.
+    - Change the **diskSizeinGiB** value to `32`.
+7. Use **Ctrl +S** to save your changes.
+    
+8. Now, deploy the template.
+    
+    codeCopy
