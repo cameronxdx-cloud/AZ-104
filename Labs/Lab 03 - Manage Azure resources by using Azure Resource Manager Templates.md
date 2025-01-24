@@ -14,7 +14,6 @@ Your team wants to look at ways to automate and simplify resource deployments. Y
 - Task 2: Edit an Azure Resource Manager template and redeploy the template.
 - Task 3: Configure the Cloud Shell and deploy a template with Azure PowerShell.
 - Task 4: Deploy a template with the CLI.
-- Task 5: Deploy a resource by using Azure Bicep.
 
 ## Task 1: Create an Azure Resource Manager template
 
@@ -138,27 +137,3 @@ In this task, you work with the Azure Cloud Shell and Azure PowerShell. Azure Cl
 > az disk list --output table
 
 ![](attachments/Pasted%20image%2020250124134217.png)
-## Task 5: Deploy a resource by using Azure Bicep
-
-In this task, you will use a Bicep file to deploy a managed disk. Bicep is a declarative automation tool that is built on ARM templates.
-
-1. Continue working in the **Cloud Shell** in a **Bash** session.
-    
-2. Locate and download the **\Allfiles\Lab03\azuredeploydisk.bicep** file.
-    
-3. **Upload** the bicep file to the Cloud Shell.
-    
-4. Select the **Editor** (curly brackets) icon and navigate to the file.
-    
-5. Take a minute to read through the bicep template file. Notice how the disk resource is defined.
-    
-6. Make the following changes:
-    
-    - Change the **managedDiskName** value to `Disk4`.
-    - Change the **sku name** value to `StandardSSD_LRS`.
-    - Change the **diskSizeinGiB** value to `32`.
-7. Use **Ctrl +S** to save your changes.
-    
-8. Now, deploy the template.
-    
-    codeCopy
