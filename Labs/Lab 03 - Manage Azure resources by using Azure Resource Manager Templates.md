@@ -28,7 +28,9 @@ In this task, we will create a managed disk in the Azure portal. Managed disks a
 4. On the **Create a managed disk** page, configure the disk and then select **Ok**.
 
 ![](attachments/Pasted%20image%2020250120121118.png)
+
 ![](attachments/Pasted%20image%2020250121113629.png)
+
 
 5. Click **Review + Create** then select **Create**.
 6. Monitor the notifications (upper right) and after the deployment select **Go to resource**.
