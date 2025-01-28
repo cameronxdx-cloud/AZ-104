@@ -93,3 +93,67 @@ In this task, you create the ManufacturingVnet virtual network and associated su
 5. Read back through the file and ensure everything looks correct.
     
 6. Be sure to **Save** your changes.
+### Make changes to the parameters file
+
+1. Locate the **parameters.json** file exported in the previous task. It should be in your **Downloads** folder.
+    
+2. Edit the file using the editor of your choice.
+    
+3. Replace the one occurrence of **CoreServicesVnet** with `ManufacturingVnet`.
+    
+4. **Save** your changes.
+    
+
+### Deploy the custom template
+
+1. In the portal, search for and select **Deploy a custom template**.
+    
+2. Select **Build your own template in the editor** and then **Load file**.
+    
+3. Select the **templates.json** file with your Manufacturing changes, then select **Save**.
+    
+4. Select **Review + create** and then **Create**.
+    
+5. Wait for the template to deploy, then confirm (in the portal) the Manufacturing virtual network and subnets were created.
+![](attachments/Pasted%20image%2020250128155450.png)
+
+## Task 3: Create and configure communication between an Application Security Group and a Network Security Group
+
+In this task, we create an Application Security Group and a Network Security Group. The NSG will have an inbound security rule that allows traffic from the ASG. The NSG will also have an outbound rule that denies access to the internet.
+
+### Create the Application Security Group (ASG)
+
+1. In the Azure portal, search for and select `Application security groups`.
+    
+2. Click **Create** and provide the basic information.
+
+![](attachments/Pasted%20image%2020250128155547.png)
+
+3. Click **Review + create** and then after the validation click **Create**.
+### Create the Network Security Group and associate it with CoreServicesVnet
+
+1. In the Azure portal, search for and select `Network security groups`.
+    
+2. Select **+ Create** and provide information on the **Basics** tab.
+
+![](attachments/Pasted%20image%2020250128155640.png)
+
+3. Click **Review + create** and then after the validation click **Create**.
+    
+4. After the NSG is deployed, click **Go to resource**.
+    
+5. Under **Settings** click **Subnets** and then **Associate**.
+
+![](attachments/Pasted%20image%2020250128155722.png)
+
+6. Click **OK** to save the association.****
+
+### Configure an inbound security rule to allow ASG traffic
+
+1. Continue working with your NSG. In the **Settings** area, select **Inbound security rules**.
+    
+2. Review the default inbound rules. Notice that only other virtual networks and load balancers are allowed access.
+    
+3. Select **+ Add**.
+    
+4. On the **Add inbound security rule** blade, use the following information to add an inbound port rule. This rule allows ASG traffic. When you are finished, select **Add**.
