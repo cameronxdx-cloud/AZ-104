@@ -80,7 +80,10 @@ In this task, you use the downloaded template to deploy a new managed disk. This
     
 15. In the **Settings** section, click **Deployments**.
 16. Select a deployment and review the content of the **Input** and **Template** blades.
-![](attachments/Pasted%20image%2020250121114707.png)![](attachments/Pasted%20image%2020250121114744.png)
+![](attachments/Pasted%20image%2020250121114707.png)
+
+![](attachments/Pasted%20image%2020250121114744.png)
+
 
 ## Task 3: Configure the Cloud Shell and deploy a template with PowerShell
 

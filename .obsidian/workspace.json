@@ -83,12 +83,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Labs/Lab 04 - Implement Virtual Networking.md",
+                "file": "Labs/Lab 03 - Manage Azure resources by using Azure Resource Manager Templates.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Lab 04 - Implement Virtual Networking"
+              "title": "Lab 03 - Manage Azure resources by using Azure Resource Manager Templates"
             }
           }
         ],
@@ -241,19 +241,18 @@
   },
   "active": "23ba5fcb78039204",
   "lastOpenFiles": [
+    "Labs/Lab 04 - Implement Virtual Networking.md",
     "Labs/attachments/Pasted image 20250124142604.png",
     "Labs/attachments/Pasted image 20250124142525.png",
     "Labs/attachments/Pasted image 20250124142459.png",
     "Labs/attachments/Pasted image 20250124142334.png",
     "Labs/Lab 03 - Manage Azure resources by using Azure Resource Manager Templates.md",
-    "Labs/Lab 04 - Implement Virtual Networking.md",
     "Labs/attachments/Pasted image 20250124134217.png",
     "Labs/attachments/Pasted image 20250124134214.png",
     "Labs/attachments/Pasted image 20250124131957.png",
     "Labs/attachments/Pasted image 20250124130335.png",
     "Labs/attachments/Pasted image 20250124130248.png",
     "Labs/attachments/Pasted image 20250124130233.png",
-    "Labs/attachments/Pasted image 20250121114744.png",
     "Labs/Lab 02b - Manage Governance via Azure Policy.md",
     "Labs/Lab 02a - Manage Subscriptions and RBAC (Role Base Access Control).md",
     "Readme.md",
