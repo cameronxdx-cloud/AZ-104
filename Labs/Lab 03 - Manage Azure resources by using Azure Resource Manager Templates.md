@@ -95,8 +95,10 @@ In this task, you work with the Azure Cloud Shell and Azure PowerShell. Azure Cl
 4. Select **I want to create a storage account** and then **Next**. Complete the **Create storage account** information. 
 
 ![](attachments/Pasted%20image%2020250124130335.png)
+
 5. When completed select **Create**.
 6. ![](attachments/Pasted%20image%2020250124131957.png)
+
 7. Select **Settings** (top bar) and then **Go to classic version**.
 8. Select the **Upload/Download files** icon (top bar) and then select **Upload**.
 9. Upload both the template and parameters files from the **Downloads** directory.
